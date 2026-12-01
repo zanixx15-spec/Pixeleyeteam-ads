@@ -59,7 +59,7 @@
     if (tg) tg.ready();
 
     const AdController = window.Adsgram
-      ? window.Adsgram.init({ blockId: "62953" })
+      ? window.Adsgram.init({ blockId: "59191" })
       : null;
 
     function watchAd() {
@@ -79,8 +79,9 @@
             } catch (e) {}
           }
         })
-        .catch(() => {
-          statusEl.innerText = "❌ ကြော်ငြာ မပြီးဆုံးသေးပါ သို့မဟုတ် ပိတ်လိုက်ပါသည်။";
+        .catch((err) => {
+          const detail = err && err.description ? ` (${err.description})` : "";
+          statusEl.innerText = "❌ ကြော်ငြာ မပြီးဆုံးသေးပါ သို့မဟုတ် ပိတ်လိုက်ပါသည်။" + detail;
         });
     }
   </script>
