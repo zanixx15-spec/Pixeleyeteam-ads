@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Eye Ads Task</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111318;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #1b1f2a;
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎁 Redeem Ads Task</h2>
+    <p>ကြော်ငြာကို ပြီးဆုံးအောင် ကြည့်ပြီး Bot ထဲမှာ Redeem Code ဆက်ယူပါ။</p>
+    <button onclick="watchAd()">▶ ကြော်ငြာကြည့်မယ်</button>
+    <div id="status">အသင့်ဖြစ်ပါပြီ။</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) tg.ready();
+
+    const AdController = window.Adsgram
+      ? window.Adsgram.init({ blockId: "62953" })
+      : null;
+
+    function watchAd() {
+      const statusEl = document.getElementById("status");
+      if (!AdController) {
+        statusEl.innerText = "Adsgram SDK load မဖြစ်သေးပါ။";
+        return;
+      }
+
+      statusEl.innerText = "ကြော်ငြာ ခေါ်နေပါသည်...";
+      AdController.show()
+        .then(() => {
+          statusEl.innerText = "✅ ကြော်ငြာ ပြီးဆုံးပါပြီ! Bot ထဲ ပြန်သွားပါ။";
+          if (tg) {
+            try {
+              tg.sendData("adsgram_done");
+            } catch (e) {}
+          }
+        })
+        .catch(() => {
+          statusEl.innerText = "❌ ကြော်ငြာ မပြီးဆုံးသေးပါ သို့မဟုတ် ပိတ်လိုက်ပါသည်။";
+        });
+    }
+  </script>
+</body>
+</html>
